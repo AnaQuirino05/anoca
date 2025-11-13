@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Praticando</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>    
+    <body>
+
+        <header>
+            <span style="font-weight: bold; font-size: 2.5rem;">O melhor site!</span>
+            <p><strong>conhecimento</strong></p>
+        </header>
+
+        <main>
+  
+            <section>
+                <h1>Bem-vindo ao meu site!</h1>
+                <p>Este é um site para ver se você conhecer a diva Carol Biazin.</p>
+            </section>
+             
+            <section>
+                <h2>Quem é Carol Biazin?</h2></h2>
+                <p>?</p>
+                <form id="pergunta1">
+                    <input type="radio" value="Ta bom Luiz" name="resposta1" id="s">
+                    <label for="s">cantora pop</label><br>
+                    <input type="radio" value="Ta bom Pedro" name="resposta1" id="n">
+                    <label for="n">sua mãe</label><br>
+                    <input type="radio" value="Não Pedro" name="resposta1" id="t">
+                    <label for="t">um aparelho telefonico</label><br>
+                </form>
+            </section>
+
+            <section>
+                <h2>Pergunta</h2>
+                <p>Qual a cor do cabelo dela?</p>
+                <form id="pergunta2">
+                    <input type="text" name="ptxt" id="pergunta-texto">
+                </form>
+            </section>
+            
+            <section>
+                <h2>Teste Básico pra ver se tá esperto!</h2>
+                <p>Quais dessas musicas são da Carol Biazin?</p>
+                <form id="pergunta3">
+                    <input type="checkbox" value="HTML" name="linguagem" id="html">
+                    <label for="html">let's go 4</label><br>
+                    <input type="checkbox" value="CSS" name="linguagem" id="css">
+                    <label for="css">BAGUNÇA</label><br>
+                    <input type="checkbox" value="JavaScript" name="linguagem" id="js">
+                    <label for="js">Alfabeto da xuxa</label><br>
+                    <input type="checkbox" value="Python" name="linguagem" id="python">
+                    <label for="python">INICIO DO FIM</label><br>
+                </form>
+            </section>
+
+            <section>
+                <h2>Qual album é melhor?</h2>
+                <form id="pergunta4">
+                    <select name="melhor" id="melhor-select">
+                        <option value="none">Reversa</option>
+                        <option value="Neymar">No Escuro</option>
+                        <option value="Cr7">S</option>
+                        <option value="Messi">Beijo de Judas</option>
+                    </select>
+                </form>
+            </section>
+
+            <section>
+                <details>
+                    <summary>Todo conhecimento é pouco</summary>
+                    <p>Aqui estão algumas informações adicionais que você pode querer saber.</p>
+                    <nav>
+                        <ol>
+                            <a href="https://youtu.be/Fhy-5CtVkiM?si=f2K3rx9P_Z6MXBL3">HTML</a> 
+                            <a href="https://youtu.be/Z7mnxUI4u00?si=5TLKfVH-B4vH-Zhy">JavaScript</a> 
+                            <a href="https://youtu.be/AB35iSr1YyA?si=xEKuglgCmNtRhCh3">CSS</a> 
+                            <a href="https://youtu.be/3J1xBL7zJXg?si=s1OuNFS_tZma4K3P">Python</a> 
+                        </ol>
+                    </nav>
+                </details>
+            </section>
+
+            <!-- Botão e resultado -->
+            <section style="text-align:center; margin-top: 20px;">
+                <button id="verificar-btn">Verificar Respostas</button>
+                <p id="resultado" style="font-weight:bold; margin-top:10px;"></p>
+                <div id="detalhes" style="margin-top:10px; text-align:left; display:inline-block;"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Site para praticar CSS</p>
+        </footer>
+
+        <script>
+            document.getElementById('verificar-btn').addEventListener('click', function() {
+                let acertos = 0;
+                let feedback = [];
+
+                // Pergunta 1
+                const resposta1 = document.querySelector('input[name="resposta1"]:checked');
+                if (resposta1 && resposta1.value === "Ta bom Pedro") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 1: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 1: Errada. A resposta correta é 'Ta bom Luiz'.");
+                }
+
+                // Pergunta 2
+                const resposta2 = document.getElementById('pergunta-texto').value.trim().toLowerCase();
+                if (resposta2 === "dacuebão", "dacuebao", "Dacuebão", "DACUEBAO") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 2: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 2: Errada. A resposta correta é 'Dacuebão'.");
+                }
+
+                // Pergunta 3
+                const linguagens = Array.from(document.querySelectorAll('input[name="linguagem"]:checked')).map(i => i.value);
+                if (linguagens.includes("JavaScript") && linguagens.includes("Python") && linguagens.length === 2) {
+                    acertos++;
+                    feedback.push("✅ Pergunta 3: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 3: Errada. As corretas são 'JavaScript' e 'Python'.");
+                }
+
+                // Pergunta 4
+                const resposta4 = document.getElementById('melhor-select').value;
+                if (resposta4 === "Messi") {
+                    acertos++;
+                    feedback.push("✅ Pergunta 4: Correta!");
+                } else {
+                    feedback.push("❌ Pergunta 4: Errada. A resposta correta é 'Messi'.");
+                }
+
+                // Exibir resultado geral
+                const resultado = document.getElementById('resultado');
+                const detalhes = document.getElementById('detalhes');
+
+                if (acertos === 4) {
+                    resultado.textContent = "🎉 Parabéns! Você acertou todas as perguntas!";
+                    resultado.style.color = "green";
+                } else {
+                    resultado.textContent = `Você acertou ${acertos} de 4 perguntas.`;
+                    resultado.style.color = "red";
+                }
+
+                // Mostrar o feedback detalhado
+                detalhes.innerHTML = feedback.join("<br>");
+            });
+        </script>
+
+    </body>
+</html>
